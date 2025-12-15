@@ -11,4 +11,9 @@ public class MovieService {
     public MovieService(List<Movie> movies) {
         this.movies = movies;
     }
+
+    public List<Movie> getAllMovies() {
+        return new ArrayList<>(movies);
+    }
+
 }
