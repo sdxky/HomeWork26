@@ -1,5 +1,6 @@
 package service;
 
+import model.ActorRole;
 import model.Movie;
 
 import java.util.*;
@@ -60,4 +61,68 @@ public class MovieService {
         return copy;
     }
 
+
+    public List<Movie> findMoviesByActor(String actorName) {
+        List<Movie> result = new ArrayList<>();
+
+        for (Movie movie : movies) {
+            for (ActorRole actor : movie.getCast()) {
+                if (actor.getFullName().equalsIgnoreCase(actorName)) {
+                    result.add(movie);
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+
+    public List<Movie> findMoviesByDirector(String directorName) {
+        List<Movie> result = new ArrayList<>();
+
+        for (Movie movie : movies) {
+            if (movie.getDirector().getFullName()
+                    .equalsIgnoreCase(directorName)) {
+                result.add(movie);
+            }
+        }
+        return result;
+    }
+
+    public List<Movie> findMoviesByYear(int year) {
+        List<Movie> result = new ArrayList<>();
+
+        for (Movie movie : movies) {
+            if (movie.getYear() == year) {
+                result.add(movie);
+            }
+        }
+        return result;
+    }
+
+    public Map<String, String> getRolesByActor(String actorName) {
+        Map<String, String> map = new HashMap<>();
+
+        for (Movie movie : movies) {
+            for (ActorRole actor : movie.getCast()) {
+                if (actor.getFullName().equalsIgnoreCase(actorName)) {
+                    map.put(movie.getName(), actor.getRole());
+                }
+            }
+        }
+        return map;
+    }
+
+    public Map<String, Set<String>> getAllActorsWithRoles() {
+        Map<String, Set<String>> result = new TreeMap<>();
+
+        for (Movie movie : movies) {
+            for (ActorRole actor : movie.getCast()) {
+                result
+                        .computeIfAbsent(actor.getFullName(),
+                                k -> new HashSet<>())
+                        .add(actor.getRole());
+            }
+        }
+        return result;
+    }
 }
