@@ -125,4 +125,10 @@ public class MovieService {
         }
         return result;
     }
+
+    public List<Movie> sortSelectionByYear(List<Movie> selection) {
+        List<Movie> copy = new ArrayList<>(selection);
+        copy.sort(Comparator.comparing(Movie::getYear));
+        return copy;
+    }
 }
